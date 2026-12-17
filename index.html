@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EFE6FA">
+<title>Что надеть</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#F2ECFA;color:#3A2E52;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select{font-family:inherit}
+.hidden{display:none!important}
+.screen{min-height:100dvh}
+
+/* WELCOME */
+#welcome{position:relative;overflow:hidden;background:linear-gradient(160deg,#CBB6F2 0%,#E4D6F7 45%,#F5EEFC 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.8);animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.comet{position:absolute;width:70px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,0),#B79CF0);transform:rotate(-28deg);animation:fly 7s linear infinite;opacity:.9}
+.comet::before{content:"";position:absolute;left:-5px;top:-3px;width:9px;height:9px;border-radius:50%;background:#F6F1FF;box-shadow:0 0 14px 4px rgba(183,156,240,.9)}
+@keyframes fly{0%{transform:translate(-12vw,16vh) rotate(-28deg);opacity:0}8%{opacity:1}88%{opacity:1}100%{transform:translate(112vw,-8vh) rotate(-28deg);opacity:0}}
+.w-mark{font-size:44px;margin-bottom:14px}
+.w-title{font-size:clamp(34px,7vw,56px);font-weight:800;color:#4C2E8F;letter-spacing:-.5px}
+.w-sub{margin-top:12px;color:#6B5A93;font-size:clamp(15px,3.4vw,19px);max-width:420px}
+.w-btn{margin-top:34px;background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#fff;font-size:18px;font-weight:700;padding:16px 46px;border-radius:999px;box-shadow:0 12px 30px rgba(139,92,246,.4);transition:transform .15s}
+.w-btn:active{transform:scale(.96)}
+.w-hint{margin-top:16px;color:#7C6AA5;font-size:13px}
+
+/* AUTH */
+#auth{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(160deg,#EFE6FA,#F7F2FD)}
+.auth-card{background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(124,58,237,.14);padding:28px 24px;width:100%;max-width:400px}
+.auth-logo{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:800;color:#4C2E8F;font-size:22px;margin-bottom:18px}
+.auth-tabs{display:flex;background:#F1EAFB;border-radius:14px;padding:4px;margin-bottom:20px}
+.auth-tab{flex:1;padding:10px;border-radius:11px;background:transparent;color:#6B5A93;font-weight:600;font-size:15px}
+.auth-tab.on{background:#8B5CF6;color:#fff;box-shadow:0 4px 12px rgba(139,92,246,.35)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:#6B5A93;margin-bottom:6px}
+.field input{width:100%;padding:13px 14px;border:1.5px solid #E2D6F4;border-radius:14px;font-size:16px;background:#FBF9FE;outline:none;transition:border-color .2s}
+.field input:focus{border-color:#8B5CF6}
+.btn{width:100%;padding:14px;border-radius:14px;font-size:16px;font-weight:700;background:linear-gradient(135deg,#8B5CF6,#A78BFA);color:#fff;box-shadow:0 8px 20px rgba(139,92,246,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-ghost{background:#F1EAFB;color:#6B45BF;box-shadow:none}
+.auth-err{color:#C2417A;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
+.auth-note{font-size:12px;color:#9A8CB8;text-align:center;margin-top:14px}
+
+/* APP SHELL */
+#app{display:flex;flex-direction:column;min-height:100dvh;background:#F2ECFA}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid #EADFF7;display:flex;align-items:center;gap:14px;padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:7px;font-weight:800;color:#4C2E8F;font-size:19px;white-space:nowrap}
+.nav-links{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav-links a{padding:8px 13px;border-radius:999px;color:#6B5A93;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}
+.nav-links a.on{background:#8B5CF6;color:#fff}
+.user-chip{background:#F1EAFB;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:#6B45BF;white-space:nowrap}
+.burger{display:none;width:40px;height:40px;border-radius:12px;background:#F1EAFB;color:#6B45BF;font-size:18px}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
+.pane{display:none;animation:fadeUp .3s ease}
+.pane.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pane-title{font-size:24px;font-weight:800;color:#4C2E8F;margin-bottom:4px}
+.pane-sub{color:#8A7BAA;font-size:14px;margin-bottom:18px}
+
+/* HOME */
+.hero{background:linear-gradient(135deg,#8B5CF6,#A78BFA);border-radius:24px;padding:24px 22px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+.hero::before{content:"";position:absolute;right:-40px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero::after{content:"";position:absolute;right:30px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero-hi{font-size:15px;opacity:.9;font-weight:600}
+.hero-name{font-size:clamp(24px,5.5vw,32px);font-weight:800;margin:2px 0 12px}
+.hero-stats{display:flex;gap:10px}
+.hero-stat{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;font-size:13px;font-weight:700}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 24px rgba(124,58,237,.08);margin-bottom:14px}
+.card-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.wx-ico{width:52px;height:52px;border-radius:16px;background:#F1EAFB;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.wx-t{font-size:18px;font-weight:800;color:#4C2E8F}
+.wx-d{font-size:13px;color:#8A7BAA}
+.wx-tip{font-size:14px;color:#6B5A93;background:#F7F3FD;border-radius:12px;padding:10px 12px;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{width:auto;padding:12px 18px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:#fff;border-radius:20px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 6px 24px rgba(124,58,237,.08);transition:transform .15s}
+.tile:active{transform:scale(.96)}
+.tile-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.tile span{font-size:13px;font-weight:700;color:#4C2E8F;line-height:1.3}
+.tip-card{background:linear-gradient(135deg,#F3EBFE,#EDE3FB);border-radius:20px;padding:16px 18px;font-size:14px;color:#5B4A85}
+.tip-card b{color:#4C2E8F}
+
+/* WARDROBE */
+.ward-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.ward-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(124,58,237,.1)}
+.ward-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#F1EAFB}
+.ward-info{padding:10px 12px}
+.ward-name{font-size:14px;font-weight:700;color:#4C2E8F;word-break:break-word}
+.ward-meta{font-size:12px;color:#9A8CB8;margin-top:3px}
+.ward-del{margin-top:8px;font-size:12px;color:#C2417A;background:transparent;padding:4px 0;text-align:left;font-weight:600}
+.empty{text-align:center;color:#9A8CB8;padding:40px 16px;font-size:15px}
+.empty b{color:#6B45BF}
+
+/* PODBOR */
+.sel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+select{width:100%;padding:13px 14px;border:1.5px solid #E2D6F4;border-radius:14px;font-size:15px;background:#fff;outline:none;color:#4C2E8F}
+.vars{display:grid;gap:14px;margin-top:16px}
+.var-card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 24px rgba(124,58,237,.08)}
+.var-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.var-thumbs img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#F1EAFB}
+.var-list{font-size:13px;color:#6B5A93;line-height:1.5}
+.var-btns{display:flex;gap:8px;margin-top:12px}
+.var-btns .btn{flex:1;padding:11px;font-size:14px}
+
+/* FITTING */
+.fit-wrap{display:flex;gap:18px;align-items:flex-start}
+@media(max-width:860px){.fit-wrap{flex-direction:column;align-items:stretch}}
+.fit-stage{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;background:linear-gradient(160deg,#EFE6FA,#F7F2FD);border-radius:24px;padding:22px 10px;width:100%;max-width:340px;margin:0 auto}
+.stage-hint{font-size:12px;color:#9A8CB8;margin-top:10px;text-align:center}
+.persp{perspective:700px;width:190px}
+.mq-rot{transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .1s}
+.mq{position:relative;width:170px;height:330px;margin:0 auto}
+.mq-base{position:absolute;inset:0;background:linear-gradient(180deg,#E8DCF9,#DCCBF5);border-radius:60px 60px 40px 40px;opacity:.55}
+.mq-zone{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:16px;overflow:hidden;cursor:pointer;transition:box-shadow .2s}
+.mq-zone:active{box-shadow:0 0 0 3px #8B5CF6}
+.mq-zone img{width:100%;height:100%;object-fit:cover}
+.z-head{left:65px;top:6px;width:40px;height:40px;border-radius:50%!important;background:#F1EAFB}
+.z-outer{left:22px;top:56px;width:126px;height:118px;border-radius:22px!important}
+.z-top{left:32px;top:60px;width:106px;height:98px}
+.z-bottom{left:34px;top:166px;width:102px;height:92px}
+.z-shoe{left:44px;top:264px;width:34px;height:26px;border-radius:8px!important}
+.z-shoe.r{left:92px}
+.mq-shadow{width:130px;height:14px;border-radius:50%;background:rgba(76,46,143,.15);margin:8px auto 0;filter:blur(3px)}
+.fit-panel{flex:1;background:#fff;border-radius:20px;padding:14px;box-shadow:0 6px 24px rgba(124,58,237,.08);min-width:0}
+.fit-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.fit-tab{padding:8px 14px;border-radius:999px;background:#F1EAFB;color:#6B5A93;font-size:13px;font-weight:700;white-space:nowrap}
+.fit-tab.on{background:#8B5CF6;color:#fff}
+.fit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;max-height:300px;overflow-y:auto;padding:4px 2px}
+.fit-cell{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1;background:#F1EAFB;border:2px solid transparent;cursor:pointer}
+.fit-cell img{width:100%;height:100%;object-fit:cover}
+.fit-cell.eq{border-color:#8B5CF6;box-shadow:0 0 0 2px rgba(139,92,246,.25)}
+.fit-cell.on:after{content:"✓";position:absolute;right:3px;bottom:1px;background:#8B5CF6;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center}
+.fit-actions{display:flex;gap:8px;margin-top:12px}
+
+/* OUTFITS */
+.out-card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 24px rgba(124,58,237,.08);margin-bottom:12px}
+.out-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.out-thumbs img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#F1EAFB}
+.out-name{font-weight:800;color:#4C2E8F;font-size:16px}
+.out-date{font-size:12px;color:#9A8CB8}
+
+/* TRENDS */
+.tr-card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 24px rgba(124,58,237,.08);margin-bottom:12px}
+.tr-card h3{color:#4C2E8F;font-size:17px;margin-bottom:6px}
+.tr-card p{font-size:14px;color:#6B5A93;line-height:1.5}
+.pal{display:flex;gap:8px;margin-top:10px}
+.pal span{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 3px 8px rgba(76,46,143,.2)}
+
+/* HELP */
+.step{display:flex;gap:14px;background:#fff;border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:0 4px 16px rgba(124,58,237,.07);align-items:flex-start}
+.step-n{width:34px;height:34px;border-radius:50%;background:#8B5CF6;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step b{color:#4C2E8F}
+.step p{font-size:14px;color:#6B5A93;margin-top:3px;line-height:1.45}
+
+/* MODAL + CAMERA */
+.modal{position:fixed;inset:0;background:rgba(50,30,90,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{background:#fff;border-radius:24px;padding:22px;width:100%;max-width:420px;max-height:92dvh;overflow-y:auto}
+.modal-card h3{color:#4C2E8F;margin-bottom:14px;font-size:18px}
+.cam-box{position:relative;border-radius:16px;overflow:hidden;background:#241A3D;aspect-ratio:3/4;margin-bottom:12px}
+.cam-box video{width:100%;height:100%;object-fit:cover}
+.cam-shot{width:100%;border-radius:16px;max-height:300px;object-fit:cover;display:none;margin-bottom:12px;background:#F1EAFB}
+.cam-cap{width:100%;padding:12px 14px;border:1.5px solid #E2D6F4;border-radius:12px;font-size:16px;background:#FBF9FE;outline:none;margin-bottom:10px}
+.cam-btns{display:flex;gap:10px;justify-content:center}
+.cam-shoot{width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid #8B5CF6;font-size:24px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#4C2E8F;color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:fadeUp .3s}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid #EADFF7;padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:#9A8CB8;font-size:10px;font-weight:700;padding:4px 8px;border-radius:12px}
+.bn-item i{font-size:21px;font-style:normal}
+.bn-item.on{color:#6B45BF;background:#F1EAFB}
+.more-sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end}
+.more-bg{position:absolute;inset:0;background:rgba(50,30,90,.4)}
+.more-card{position:relative;width:100%;background:#fff;border-radius:24px 24px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
+.more-card a{display:block;padding:13px 8px;color:#4C2E8F;font-weight:700;text-decoration:none;border-bottom:1px solid #F1EAFB;font-size:15px}
+.more-card a:active{background:#F7F3FD}
+
+@media(max-width:820px){
+.nav-links{display:none}
+.burger{display:block;margin-left:auto}
+.user-chip{margin-left:0}
+.hdr{gap:10px}
+.bottom-nav{display:flex}
+main{padding:16px 14px calc(90px + env(safe-area-inset-bottom))}
+}
+@media(min-width:821px){.burger{display:none}}
+</style>
+</head>
+<body>
+
+<div id="welcome" class="screen">
+  <div class="stars" id="stars"></div>
+  <div class="w-mark">✦</div>
+  <h1 class="w-title">Готов собраться?</h1>
+  <p class="w-sub">Твой стиль всегда с тобой — образы из вещей, которые уже есть в шкафу</p>
+  <button class="w-btn" onclick="showAuth()">Начать</button>
+  <p class="w-hint">Что надеть · образы из твоего гардероба</p>
+</div>
+
+<div id="auth" class="screen hidden">
+  <div class="auth-card">
+    <div class="auth-logo">✦ Что надеть</div>
+    <div class="auth-tabs">
+      <button class="auth-tab on" id="tab-reg" onclick="authTab(0)">Регистрация</button>
+      <button class="auth-tab" id="tab-log" onclick="authTab(1)">Вход</button>
+    </div>
+    <div class="field"><label>Номер телефона</label><input id="a-phone" type="tel" placeholder="+7 900 000-00-00" inputmode="tel"></div>
+    <div class="field"><label>Имя пользователя</label><input id="a-name" type="text" placeholder=" Например: kate_style" autocomplete="off"></div>
+    <button class="btn" id="a-btn" onclick="doAuth()">Создать аккаунт</button>
+    <div class="auth-err" id="a-err"></div>
+    <p class="auth-note">В демо-версии данные хранятся на устройстве. При подключении сервера они переедут в базу данных.</p>
+  </div>
+</div>
+
+<div id="app" class="screen hidden">
+  <header class="hdr">
+    <div class="brand">✦ Что надеть</div>
+    <nav class="nav-links" id="topnav"></nav>
+    <div class="user-chip" id="userChip"></div>
+    <button class="burger" onclick="toggleMore()">⋯</button>
+  </header>
+  <main>
+    <section class="pane on" id="p-home"></section>
+    <section class="pane" id="p-wardrobe"></section>
+    <section class="pane" id="p-podbor"></section>
+    <section class="pane" id="p-fitting"></section>
+    <section class="pane" id="p-outfits"></section>
+    <section class="pane" id="p-trends"></section>
+    <section class="pane" id="p-help"></section>
+  </main>
+  <nav class="bottom-nav" id="bottomnav"></nav>
+</div>
+
+<div class="modal hidden" id="camModal">
+  <div class="modal-card">
+    <h3 id="camTitle">Новая вещь 📷</h3>
+    <div class="cam-box"><video id="camVideo" autoplay playsinline muted></video><img id="camShot" class="cam-shot"></div>
+    <input type="file" accept="image/*" id="filePick" class="hidden">
+    <div id="camControls" class="cam-btns" style="margin-bottom:12px">
+      <button class="cam-shoot" onclick="shoot()">📸</button>
+    </div>
+    <div id="itemForm" class="hidden">
+      <input class="cam-cap" id="i-name" placeholder="Название: красная юбка">
+      <div class="sel-row">
+        <select id="i-cat"><option value="top">Верх</option><option value="bottom">Низ</option><option value="shoes">Обувь</option><option value="outer">Верхняя одежда</option><option value="head">Головной убор</option></select>
+        <select id="i-season"><option value="any">Круглый год</option><option value="summer">Лето</option><option value="demi">Демисезон</option><option value="winter">Зима</option></select>
+      </div>
+      <select id="i-style" style="margin-bottom:14px"><option value="casual">Повседневный</option><option value="business">Деловой</option><option value="sport">Спортивный</option><option value="festive">Нарядный</option><option value="home">Домашний</option></select>
+      <button class="btn" onclick="saveItem()">Сохранить вещь</button>
+    </div>
+    <div class="cam-btns" style="margin-top:10px">
+      <button class="btn btn-ghost" onclick="pickFile()">Выбрать из галереи</button>
+      <button class="btn btn-ghost" onclick="closeCam()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="nameModal">
+  <div class="modal-card">
+    <h3>Название образа</h3>
+    <input class="cam-cap" id="outfitName" placeholder="Например: на прогулку">
+    <button class="btn" onclick="confirmSaveOutfit()">Сохранить</button>
+  </div>
+</div>
+
+<div class="more-sheet hidden" id="moreSheet">
+  <div class="more-bg" onclick="toggleMore()"></div>
+  <div class="more-card">
+    <a href="#" onclick="go('trends');return false">🔥 Тренды</a>
+    <a href="#" onclick="go('help');return false">❓ Как это работает</a>
+    <a href="#" onclick="logout();return false" style="color:#C2417A">Выход</a>
+  </div>
+</div>
+
+<script>
+var CATS={top:"Верх",bottom:"Низ",shoes:"Обувь",outer:"Верхняя одежда",head:"Головной убор"};
+var SEASONS={any:"Круглый год",summer:"Лето",demi:"Демисезон",winter:"Зима"};
+var STYLES={casual:"Повседневный",business:"Деловой",sport:"Спортивный",festive:"Нарядный",home:"Домашний"};
+var OCCASIONS={study:"Учёба",work:"Работа",walk:"Прогулка",date:"Свидание",party:"Праздник",home:"Дом"};
+
+function ls(k,v){if(v===undefined){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}localStorage.setItem(k,JSON.stringify(v))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+var users=ls("wt_users")||[];
+var userId=ls("wt_session");
+var items=[],outfits=[];
+var me=null;
+
+function myItems(){return ls("wt_items_"+userId)||[]}
+function saveMyItems(){ls("wt_items_"+userId,items)}
+function myOutfits(){return ls("wt_outfits_"+userId)||[]}
+function saveMyOutfits(){ls("wt_outfits_"+userId,outfits)}
+
+function showAuth(){
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("auth").classList.remove("hidden");
+}
+function authTab(n){
+  var r=document.getElementById("tab-reg"),l=document.getElementById("tab-log");
+  r.classList.toggle("on",n===0);l.classList.toggle("on",n===1);
+  document.getElementById("a-btn").textContent=n===0?"Создать аккаунт":"Войти";
+  document.getElementById("a-err").textContent="";
+}
+function doAuth(){
+  var ph=document.getElementById("a-phone").value.trim();
+  var nm=document.getElementById("a-name").value.trim();
+  var err=document.getElementById("a-err");
+  if(ph.replace(/\D/g,"").length<10){err.textContent="Введите номер телефона";return}
+  if(nm.length<3){err.textContent="Имя пользователя — от 3 символов";return}
+  var isReg=document.getElementById("tab-reg").classList.contains("on");
+  var u=null;
+  for(var i=0;i<users.length;i++){if(users[i].phone===ph)u=users[i]}
+  if(isReg){
+    if(u){err.textContent="Этот номер уже зарегистрирован — войдите";authTab(1);return}
+    u={id:uid(),phone:ph,name:nm,createdAt:new Date().toISOString()};
+    users.push(u);ls("wt_users",users);
+  }else{
+    if(!u){err.textContent="Аккаунт не найден — зарегистрируйтесь";return}
+    if(u.name.toLowerCase()!==nm.toLowerCase()){err.textContent="Имя не совпадает с этим номером";return}
+  }
+  ls("wt_session",u.id);
+  startApp(u);
+}
+function logout(){
+  localStorage.removeItem("wt_session");
+  location.reload();
+}
+function toggleMore(){document.getElementById("moreSheet").classList.toggle("hidden")}
+
+var NAV=[["home","Главная","🏠"],["wardrobe","Гардероб","👗"],["podbor","Подбор","✨"],["fitting","Примерка","🧍"],["outfits","Образы","💜"],["trends","Тренды","🔥"],["help","Как это работает","❓"]];
+var cur="home";
+function startApp(u){
+  me=u;userId=u.id;
+  items=myItems();outfits=myOutfits();
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("userChip").textContent="@"+u.name;
+  buildNav();
+  go("home");
+}
+function buildNav(){
+  var tn=document.getElementById("topnav");
+  tn.innerHTML=NAV.map(function(n){return '<a href="#" data-t="'+n[0]+'" onclick="go(\''+n[0]+'\');return false">'+n[1]+'</a>'}).join("");
+  var bn=document.getElementById("bottomnav");
+  bn.innerHTML=NAV.slice(0,5).map(function(n){return '<button class="bn-item" data-t="'+n[0]+'" onclick="go(\''+n[0]+'\')"><i>'+n[2]+'</i>'+n[1]+'</button>'}).join("");
+}
+function go(t){
+  cur=t;
+  document.querySelectorAll(".pane").forEach(function(p){p.classList.remove("on")});
+  document.getElementById("p-"+t).classList.add("on");
+  document.querySelectorAll("[data-t]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-t")===t)});
+  document.getElementById("moreSheet").classList.add("hidden");
+  window.scrollTo(0,0);
+  if(t==="home")renderHome();
+  if(t==="wardrobe")renderWard();
+  if(t==="podbor")renderPodbor();
+  if(t==="fitting")renderFit();
+  if(t==="outfits")renderOutfits();
+  if(t==="trends")renderTrends();
+  if(t==="help")renderHelp();
+}
+
+function toast(m){
+  var t=document.createElement("div");t.className="toast";t.textContent=m;
+  document.body.appendChild(t);setTimeout(function(){t.remove()},2200);
+}
+
+/* HOME */
+var wxState=null;
+function renderHome(){
+  var h=new Date().getHours();
+  var g=h<6?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер";
+  var el=document.getElementById("p-home");
+  el.innerHTML=
+   '<div class="hero"><div class="hero-hi">'+g+'</div><div class="hero-name">'+me.name+', чем займёмся?</div>'+
+   '<div class="hero-stats"><div class="hero-stat">👗 вещей: '+items.length+'</div><div class="hero-stat">💜 образов: '+outfits.length+'</div></div></div>'+
+   '<div class="card"><div class="card-h"><div class="wx-ico" id="wxIco">🌤</div><div><div class="wx-t" id="wxT">Погода не определена</div><div class="wx-d" id="wxD">Нажмите кнопку, чтобы подобрать одежду</div></div></div>'+
+   '<div class="wx-tip" id="wxTip">Совет: определите погоду — и мы предложим образ под неё</div>'+
+   '<div class="row" id="wxBtns"><button class="btn" onclick="requestWeather()">📍 Определить погоду</button></div>'+
+   '<div class="row" id="wxCities" style="margin-top:8px"></div></div>'+
+   '<div class="tiles">'+
+   '<div class="tile" onclick="go(\'wardrobe\')"><div class="tile-ico" style="background:#EDE4FB">📷</div><span>Фоткай вещи и подписывай их</span></div>'+
+   '<div class="tile" onclick="go(\'podbor\')"><div class="tile-ico" style="background:#FDEBEE">✨</div><span>Получай варианты образов</span></div>'+
+   '<div class="tile" onclick="go(\'fitting\')"><div class="tile-ico" style="background:#E7F0FB">🧍</div><span>Примеряй на болванку</span></div>'+
+   '<div class="tile" onclick="go(\'trends\')"><div class="tile-ico" style="background:#FEF3E2">🔥</div><span>Смотри тренды сезона</span></div>'+
+   '</div>'+
+   '<div class="tip-card"><b>Совет дня:</b> '+tips[Math.floor(Math.random()*tips.length)]+'</div>';
+  if(wxState)paintWeather();
+}
+var tips=["Попробуйте собрать образ вокруг одной яркой вещи — остальное пусть будет спокойным.","Вещи, которые вы не надевали больше полугода, стоит попробовать в новом сочетании.","Один аксессуар меняет образ сильнее, чем кажется: шарф, сумка или украшение.","Держите в гардеробе базовые вещи нейтральных оттенков — с ними проще сочетать.","Утром экономит время образ, сохранённый вечером."];
+var CITIES=[["Москва",55.75,37.62],["Санкт-Петербург",59.94,30.31],["Казань",55.79,49.11],["Екатеринбург",56.84,60.61],["Новосибирск",55.03,82.92]];
+function requestWeather(){
+  if(!navigator.geolocation){weatherFallback();return}
+  document.getElementById("wxCities").innerHTML="";
+  document.getElementById("wxD").textContent="Определяем координаты…";
+  navigator.geolocation.getCurrentPosition(function(p){
+    loadWeather(p.coords.latitude,p.coords.longitude,null);
+  },weatherFallback,{timeout:8000});
+}
+function weatherFallback(){
+  var box=document.getElementById("wxCities");
+  box.innerHTML='<span style="font-size:13px;color:#9A8CB8;width:100%">Геолокация недоступна. Выберите город:</span>'+CITIES.map(function(c){return '<button class="btn btn-ghost" style="width:auto;padding:9px 14px;font-size:13px" onclick="loadWeather('+c[1]+','+c[2]+',\''+c[0]+'\')">'+c[0]+'</button>'}).join("");
+  document.getElementById("wxD").textContent="Или выберите город вручную";
+}
+function wxDesc(c){
+  if(c===0)return["Ясно","☀️"];if(c<=3)return["Облачно","⛅"];if(c<=48)return["Туман","🌫"];
+  if(c<=67)return["Дождь","🌧"];if(c<=77)return["Снег","❄️"];if(c<=86)return["Снег","🌨"];
+  return["Гроза","⛈"];
+}
+function seasonByTemp(t){if(t>=20)return"summer";if(t>=5)return"demi";return"winter"}
+function loadWeather(lat,lon,city){
+  document.getElementById("wxD").textContent="Загружаем погоду…";
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat.toFixed(3)+"&longitude="+lon.toFixed(3)+"&current_weather=true")
+  .then(function(r){return r.json()})
+  .then(function(d){
+    var cw=d.current_weather;t=cw.temperature;var code=cw.weathercode;
+    var dd=wxDesc(code);
+    wxState={temp:t,desc:dd[0],ico:dd[1],city:city,season:seasonByTemp(t)};
+    paintWeather();
+  }).catch(function(){document.getElementById("wxD").textContent="Нет доступа к погоде — проверьте интернет";});
+}
+function paintWeather(){
+  var s=wxState;if(!s)return;
+  document.getElementById("wxIco").textContent=s.ico;
+  document.getElementById("wxT").textContent=(s.city?s.city+", ":"")+Math.round(s.temp)+"°C";
+  document.getElementById("wxD").textContent=s.desc+" · сезон подбора: "+SEASONS[s.season];
+  var tip;
+  if(s.temp>=20)tip="Тепло — хватит лёгкого комплекта 👕";
+  else if(s.temp>=5)tip="Прохладновато — предусмотри слой потеплее 🧥";
+  else tip="Холодно — куртка и тёплые вещи обязательны 🧣";
+  document.getElementById("wxTip").textContent=tip;
+  document.getElementById("wxBtns").innerHTML='<button class="btn" onclick="goWeatherLook()">✨ Собрать образ под погоду</button><button class="btn btn-ghost" style="width:auto;padding:12px 18px" onclick="requestWeather()">Обновить</button>';
+}
+function goWeatherLook(){
+  podSeason=wxState?wxState.season:"any";
+  go("podbor");
+}
+
+/* WARDROBE */
+function renderWard(){
+  var el=document.getElementById("p-wardrobe");
+  var grid=items.length?items.slice().reverse().map(function(it){
+    return '<div class="ward-card"><img src="'+it.photo+'"><div class="ward-info"><div class="ward-name">'+esc(it.name)+'</div><div class="ward-meta">'+CATS[it.cat]+' · '+SEASONS[it.season]+' · '+STYLES[it.style]+'</div><button class="ward-del" onclick="delItem(\''+it.id+'\')">Удалить</button></div></div>';
+  }).join(""):'<div class="empty">Гардероб пуст.<br><b>Нажмите «Добавить вещь»</b> — сфотографируйте юбку, кофту или кроссовки и подпишите, что это.</div>';
+  el.innerHTML='<div class="pane-title">Мой гардероб</div><div class="pane-sub">Вещи с фотографиями — основа всех подборов</div>'+
+  '<button class="btn" style="margin-bottom:16px" onclick="openCam()">📷 Добавить вещь</button>'+
+  '<div class="ward-grid">'+grid+'</div>';
+}
+function delItem(id){
+  items=items.filter(function(i){return i.id!==id});saveMyItems();renderWard();toast("Вещь удалена");
+}
+function openCam(){
+  document.getElementById("camModal").classList.remove("hidden");
+  document.getElementById("camTitle").textContent="Новая вещь 📷";
+  document.getElementById("camShot").style.display="none";
+  document.getElementById("itemForm").classList.add("hidden");
+  document.getElementById("camControls").classList.remove("hidden");
+  pendingPhoto=null;document.getElementById("camVideo").style.display="block";
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(s){
+      camStream=s;document.getElementById("camVideo").srcObject=s;
+    }).catch(function(){document.getElementById("camVideo").style.display="none";});
+  }else{
+    document.getElementById("camVideo").style.display="none";
+  }
+}
+var camStream=null,pendingPhoto=null;
+function pickFile(){document.getElementById("filePick").click()}
+function shoot(){
+  var v=document.getElementById("camVideo");
+  if(!camStream||v.style.display==="none"){pickFile();return}
+  var c=document.createElement("canvas");
+  var w=v.videoWidth,h=v.videoHeight,s=Math.min(1,800/Math.max(w,h));
+  c.width=w*s;c.height=h*s;
+  c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+  pendingPhoto=c.toDataURL("image/jpeg",0.65);
+  stopCam();showItemForm();
+}
+document.getElementById("filePick").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var s=Math.min(1,800/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");
+      c.width=img.width*s;c.height=img.height*s;
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      pendingPhoto=c.toDataURL("image/jpeg",0.65);
+      stopCam();showItemForm();
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+function showItemForm(){
+  document.getElementById("camShot").src=pendingPhoto;
+  document.getElementById("camShot").style.display="block";
+  document.getElementById("camControls").classList.add("hidden");
+  document.getElementById("itemForm").classList.remove("hidden");
+}
+function stopCam(){
+  if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
+}
+function closeCam(){
+  stopCam();document.getElementById("camModal").classList.add("hidden");
+}
+function saveItem(){
+  var name=document.getElementById("i-name").value.trim();
+  if(!name){toast("Подпишите вещь — например, красная юбка");return}
+  items.push({id:uid(),name:name,cat:document.getElementById("i-cat").value,season:document.getElementById("i-season").value,style:document.getElementById("i-style").value,photo:pendingPhoto});
+  saveMyItems();closeCam();
+  document.getElementById("i-name").value="";
+  renderWard();toast("Вещь добавлена ✨");
+}
+
+/* PODBOR */
+var podSeason="any";
+function renderPodbor(){
+  document.getElementById("p-podbor").innerHTML='<div class="pane-title">Подбор образа</div><div class="pane-sub">Выберите ситуацию и сезон — покажем варианты из ваших вещей</div>'+
+  '<div class="card"><div class="sel-row">'+
+  '<select id="occ">'+Object.keys(OCCASIONS).map(function(k){return '<option value="'+k+'">'+OCCASIONS[k]+'</option>'}).join("")+'</select>'+
+  '<select id="pseason">'+Object.keys(SEASONS).map(function(k){return '<option value="'+k+'"'+(k===podSeason?" selected":"")+'>'+SEASONS[k]+'</option>'}).join("")+'</select>'+
+  '</div><button class="btn" onclick="makeVariants()">✨ Показать варианты</button></div>'+
+  '<div id="vars"></div>';
+}
+function fitScore(it,occ){
+  var map={study:["casual","business"],work:["business","casual"],walk:["casual","sport"],date:["festive","casual"],party:["festive"],home:["home","casual"]};
+  return map[occ].indexOf(it.style)>=0?1:0;
+}
+function makeVariants(){
+  var occ=document.getElementById("occ").value;
+  podSeason=document.getElementById("pseason").value;
+  var pool=items.filter(function(i){return i.season===podSeason||i.season==="any"});
+  var top=pool.filter(function(i){return i.cat==="top"});
+  var bot=pool.filter(function(i){return i.cat==="bottom"});
+  var sh=pool.filter(function(i){return i.cat==="shoes"});
+  var out=pool.filter(function(i){return i.cat==="outer"});
+  var hd=pool.filter(function(i){return i.cat==="head"});
+  var box=document.getElementById("vars");
+  if(!top.length||!bot.length||!sh.length){
+    box.innerHTML='<div class="empty">Нужны минимум: <b>верх, низ и обувь</b> этого сезона.<br>Загляните в гардероб и добавьте недостающее 📷</div>';
+    return;
+  }
+  var combos=[];
+  top.forEach(function(t){bot.forEach(function(b){sh.forEach(function(s){
+    combos.push([t,b,s]);
+    out.forEach(function(o){combos.push([t,b,s,o])});
+    hd.forEach(function(hh){combos.push([t,b,s,hh])});
+  })})});
+  combos.sort(function(a,b){
+    var sa=a.reduce(function(x,i){return x+fitScore(i,occ)},0);
+    var sb=b.reduce(function(x,i){return x+fitScore(i,occ)},0);
+    return sb-sa;
+  });
+  var seen={},picked=[];
+  for(var i=0;i<combos.length&&picked.length<4;i++){
+    var key=combos[i].map(function(x){return x.id}).sort().join("-");
+    if(seen[key])continue;seen[key]=1;picked.push(combos[i]);
+  }
+  box.innerHTML='<div class="vars">'+picked.map(function(v,idx){
+    var score=v.reduce(function(x,i){return x+fitScore(i,occ)},0);
+    return '<div class="var-card"><div class="out-name">Вариант '+(idx+1)+'</div>'+
+    '<div class="out-date">'+(score>=2?"Отлично подходит по стилю 👍":"Смотрится гармонично")+'</div>'+
+    '<div class="var-thumbs">'+v.map(function(i){return '<img src="'+i.photo+'">'}).join("")+'</div>'+
+    '<div class="var-list">'+v.map(function(i){return CATS[i.cat]+": "+esc(i.name)}).join("<br>")+'</div>'+
+    '<div class="var-btns"><button class="btn" onclick="fitItems('+idx+')">🧍 Примерить</button><button class="btn btn-ghost" onclick="saveVariant('+idx+')">💜 Сохранить</button></div></div>';
+  }).join("")+'</div>';
+  lastVariants=picked;
+}
+var lastVariants=[];
+function fitItems(idx){
+  var v=lastVariants[idx];equipped={};
+  v.forEach(function(i){equipped[i.cat]=i});
+  go("fitting");
+}
+function saveVariant(idx){
+  pendingOutfit=lastVariants[idx].map(function(i){return i.id});
+  document.getElementById("nameModal").classList.remove("hidden");
+  document.getElementById("outfitName").value="";
+  document.getElementById("outfitName").focus();
+}
+var pendingOutfit=null;
+function confirmSaveOutfit(){
+  var n=document.getElementById("outfitName").value.trim()||"Мой образ";
+  outfits.push({id:uid(),name:n,itemIds:pendingOutfit,created:new Date().toLocaleDateString("ru-RU")});
+  saveMyOutfits();
+  document.getElementById("nameModal").classList.add("hidden");
+  go("outfits");toast("Образ сохранён 💜");
+}
+
+/* FITTING */
+var equipped={},rotY=0;
+function renderFit(){
+  var el=document.getElementById("p-fitting");
+  el.innerHTML='<div class="pane-title">Примерочная</div><div class="pane-sub">Вращайте болванку пальцем или мышкой, вещи — справа</div>'+
+  '<div class="fit-wrap">'+
+  '<div class="fit-stage"><div class="persp"><div class="mq-rot" id="mqRot"><div class="mq">'+
+  '<div class="mq-base"></div>'+
+  '<div class="mq-zone z-head" data-z="head" onclick="zoneTap(\'head\')">'+zoneImg("head")+'</div>'+
+  '<div class="mq-zone z-outer" data-z="outer" onclick="zoneTap(\'outer\')">'+zoneImg("outer")+'</div>'+
+  '<div class="mq-zone z-top" data-z="top" onclick="zoneTap(\'top\')">'+zoneImg("top")+'</div>'+
+  '<div class="mq-zone z-bottom" data-z="bottom" onclick="zoneTap(\'bottom\')">'+zoneImg("bottom")+'</div>'+
+  '<div class="mq-zone z-shoe" data-z="shoes" onclick="zoneTap(\'shoes\')">'+zoneImg("shoes")+'</div>'+
+  '<div class="mq-zone z-shoe r" data-z="shoes" onclick="zoneTap(\'shoes\')">'+zoneImg("shoes")+'</div>'+
+  '</div></div></div><div class="mq-shadow"></div><div class="stage-hint">Потяните в сторону, чтобы повернуть ↔</div></div>'+
+  '<div class="fit-panel"><div class="fit-tabs" id="fitTabs"></div><div class="fit-grid" id="fitGrid"></div>'+
+  '<div class="fit-actions"><button class="btn btn-ghost" style="width:auto" onclick="undress()">Снять всё</button><button class="btn" onclick="fitSave()">Сохранить образ</button></div></div>'+
+  '</div>';
+  fitTab="top";renderFitTabs();
+}
+var fitTab="top";
+function zoneImg(z){
+  var it=equipped[z];
+  return it?'<img src="'+it.photo+'">':'<span style="font-size:10px;color:#B9A9DC">+'+CATS[z]+'</span>';
+}
+function zoneTap(z){
+  if(equipped[z]){delete equipped[z]}else{fitTab=z}
+  refreshZones();
+  if(fitTab===z)renderFitTabs();
+}
+function refreshZones(){
+  ["head","outer","top","bottom","shoes"].forEach(function(z){
+    document.querySelectorAll(".mq-zone").forEach(function(el){
+      if(el.getAttribute("data-z")===z)el.innerHTML=zoneImg(z);
+    });
+  });
+}
+function renderFitTabs(){
+  var keys=["top","bottom","shoes","outer","head"];
+  document.getElementById("fitTabs").innerHTML=keys.map(function(k){return '<button class="fit-tab'+(k===fitTab?" on":"")+'" onclick="setFitTab(\''+k+'\')">'+CATS[k]+'</button>'}).join("");
+  renderFitGrid();
+}
+function setFitTab(k){fitTab=k;renderFitTabs()}
+function renderFitGrid(){
+  var list=items.filter(function(i){return i.cat===fitTab});
+  document.getElementById("fitGrid").innerHTML=list.length?list.map(function(i){
+    var eq=equipped[fitTab]&&equipped[fitTab].id===i.id;
+    return '<div class="fit-cell'+(eq?" eq on":"")+'" onclick="equip(\''+i.id+'\')"><img src="'+i.photo+'"></div>';
+  }).join(""):'<div class="empty" style="padding:24px">Нет вещей в категории «'+CATS[fitTab]+'»</div>';
+}
+function equip(id){
+  var it=null;for(var i=0;i<items.length;i++)if(items[i].id===id)it=items[i];
+  if(!it)return;
+  if(equipped[it.cat]&&equipped[it.cat].id===id){delete equipped[it.cat]}
+  else{equipped[it.cat]=it}
+  refreshZones();renderFitGrid();
+}
+function undress(){equipped={};refreshZones();renderFitGrid()}
+function fitSave(){
+  var ids=Object.keys(equipped).map(function(k){return equipped[k].id});
+  if(!ids.length){toast("Сначала наденьте что-нибудь 🙂");return}
+  pendingOutfit=ids;
+  document.getElementById("nameModal").classList.remove("hidden");
+  document.getElementById("outfitName").value="";
+  document.getElementById("outfitName").focus();
+}
+
+/* drag rotate */
+(function(){
+  var stage=document.getElementById("p-fitting");
+  var drag=false,sx=0,sr=0;
+  document.addEventListener("pointerdown",function(e){
+    var mq=e.target.closest(".fit-stage");
+    if(mq){drag=true;sx=e.clientX;sr=rotY}
+  });
+  document.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    rotY=Math.max(-38,Math.min(38,sr+(e.clientX-sx)*0.4));
+    var r=document.getElementById("mqRot");if(r)r.style.transform="rotateY("+rotY+"deg)";
+  });
+  document.addEventListener("pointerup",function(){drag=false});
+})();
+
+/* OUTFITS */
+function renderOutfits(){
+  var el=document.getElementById("p-outfits");
+  var list=outfits.slice().reverse().map(function(o){
+    var its=o.itemIds.map(function(id){var f=null;for(var i=0;i<items.length;i++)if(items[i].id===id)f=items[i];return f}).filter(function(x){return x});
+    return '<div class="out-card"><div class="out-name">'+esc(o.name)+'</div><div class="out-date">'+o.created+' · '+its.length+' вещ.'+'</div>'+
+    '<div class="out-thumbs">'+its.map(function(i){return '<img src="'+i.photo+'">'}).join("")+'</div>'+
+    '<div class="var-list">'+its.map(function(i){return esc(i.name)}).join(", ")+'</div>'+
+    '<div class="var-btns"><button class="btn btn-ghost" style="width:auto" onclick="loadOutfit(\''+o.id+'\')">🧍 Примерить снова</button><button class="ward-del" style="padding:10px 6px" onclick="delOutfit(\''+o.id+'\')">Удалить</button></div></div>';
+  }).join("");
+  el.innerHTML='<div class="pane-title">Мои образы</div><div class="pane-sub">Сохранённые комплекты — всегда под рукой</div>'+
+  (list||'<div class="empty">Пока пусто. Соберите образ в подборе или примерочной и сохраните 💜</div>');
+}
+function delOutfit(id){outfits=outfits.filter(function(o){return o.id!==id});saveMyOutfits();renderOutfits();toast("Образ удалён")}
+function loadOutfit(id){
+  var o=null;for(var i=0;i<outfits.length;i++)if(outfits[i].id===id)o=outfits[i];
+  if(!o)return;
+  equipped={};
+  o.itemIds.forEach(function(id2){for(var i=0;i<items.length;i++)if(items[i].id===id2)equipped[items[i].cat]=items[i]});
+  go("fitting");
+}
+
+/* TRENDS */
+function renderTrends(){
+  document.getElementById("p-trends").innerHTML='<div class="pane-title">Тренды сезона 🔥</div><div class="pane-sub">Вдохновение — а примерка в вашем гардеробе</div>'+
+  '<div class="tr-card"><h3>Оверсайз-слои</h3><p>Широкая рубашка поверх топа + прямые джинсы. Свободно, но собранно.</p><div class="pal"><span style="background:#D8C7F5"></span><span style="background:#B7A6E0"></span><span style="background:#F5F0FA"></span><span style="background:#4C2E8F"></span></div></div>'+
+  '<div class="tr-card"><h3>Классика со спортом</h3><p>Пиджак и кроссовки — рабочий образ без скучности. Работает и с юбкой.</p><div class="pal"><span style="background:#2E2A3A"></span><span style="background:#FFFFFF"></span><span style="background:#C9BCE8"></span></div></div>'+
+  '<div class="tr-card"><h3>Балетный акцент</h3><p>Трикотаж в рубчик, юбка-миди, мягкие балетки. Нежно и по-вашему пастельно.</p><div class="pal"><span style="background:#EFD9EC"></span><span style="background:#D8C7F5"></span><span style="background:#F6EFE9"></span></div></div>'+
+  '<div class="tr-card"><h3>Правило одного яркого пятна</h3><p>Весь образ спокойный — одна вещь кричит. Попробуйте в своём гардеробе.</p><button class="btn" style="margin-top:10px" onclick="go(\'podbor\')">Проверить свой гардероб</button></div>';
+}
+
+/* HELP */
+function renderHelp(){
+  var steps=[
+  ["Сфотографируйте вещь","В гардеробе нажмите «Добавить вещь» — камера откроется прямо в приложении. Сфотографируйте, например, красную юбку."],
+  ["Подпишите и categorизируйте","Введите название («красная юбка»), выберите категорию, сезон и стиль. Так сервис понимает, когда и куда эту вещь носить."],
+  ["Получите варианты","В подборе выберите ситуацию (учёба, прогулка, свидание…) и сезон — сервис соберёт до 4 комплектов из ваших вещей."],
+  ["Примерьте на болванку","Нажмите «Примерить» — вещи наденутся на болванку. Её можно вращать пальцем, а вещи менять через панель справа."],
+  ["Сохраните образ","Понравился комплект? Сохраните его в «Мои образы» — и утром просто откройте готовый ответ на вопрос «что надеть»."]
+  ];
+  document.getElementById("p-help").innerHTML='<div class="pane-title">Как это работает</div><div class="pane-sub">Пять шагов — и вы в деле</div>'+
+  steps.map(function(s,i){return '<div class="step"><div class="step-n">'+(i+1)+'</div><div><b>'+s[0]+'</b><p>'+s[1]+'</p></div></div>'}).join("")+
+  '<button class="btn" onclick="go(\'wardrobe\')">Начать с гардероба 📷</button>';
+}
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+/* stars & comets */
+(function(){
+  var s=document.getElementById("stars");
+  for(var i=0;i<60;i++){
+    var st=document.createElement("div");
+    st.className="star";
+    st.style.left=Math.random()*100+"%";
+    st.style.top=Math.random()*100+"%";
+    st.style.animationDelay=(Math.random()*2.4).toFixed(2)+"s";
+    st.style.animationDuration=(1.8+Math.random()*2.5).toFixed(2)+"s";
+    s.appendChild(st);
+  }
+  for(var j=0;j<3;j++){
+    var cm=document.createElement("div");
+    cm.className="comet";
+    cm.style.top=(10+j*28)+"%";
+    cm.style.animationDelay=(j*2.6)+"s";
+    document.getElementById("welcome").appendChild(cm);
+  }
+})();
+
+if(userId){
+  for(var i=0;i<users.length;i++){
+    if(users[i].id===userId){startApp(users[i]);break}
+  }
+}
+</script>
+</body>
+</html>
